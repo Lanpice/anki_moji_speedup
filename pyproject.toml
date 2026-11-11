@@ -1,0 +1,18 @@
+[project]
+name = "anki-moji"
+version = "3.1.1"
+description = "从 Moji 辞書导入单词到 Anki 的插件"
+readme = "readme.md"
+requires-python = ">=3.9"
+dependencies = [
+    "aqt[qt6]==23.10.1",
+    "requests",
+]
+
+[[tool.uv.index]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple/"
+default = true
+
+[tool.uv]
+package = false

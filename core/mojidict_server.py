@@ -350,7 +350,7 @@ class MojiServer:
     @utils.retry(times=3, check_should_retry=True)
     def get_file(self, url):
         self.pre_request('tts_file')
-        res = requests.get(url, timeout=(5, 5))
+        res = requests.get(url, headers=headers, timeout=(5, 5))
         self.post_request('tts_file')
 
         if res.status_code != 200:
