@@ -8,14 +8,12 @@ from aqt import mw
 from aqt.reviewer import Reviewer
 
 from . import common
-from .gui import login_if_need, UpdateWindow
+from .gui import UpdateWindow, login_if_need
 from .mojidict_server import MojiServer
 
 
 def on_field_filter(text, field, filter_, context):
-    if filter_ == 'MojiToAnki_link':
-        # 将这种数据转换为http链接：<a href="https://www.mojidict.com/details/xxxx">Moji Web</a>
-        # 另外，也可以直接从note中拼接出链接
+    if filter_ == "MojiToAnki_link":
         match = re.fullmatch('<a href="(.+)">Moji Web</a>', text)
         if match:
             return match.group(1)
@@ -28,9 +26,12 @@ def on_js_message(handled, url, context):
             if not isinstance(context, Reviewer):
                 return handled
             card = context.card
+            if card is None:
+                return True, None
             note = card.note()
             moji_server: MojiServer = common.moji_server
-            login_if_need(moji_server, parent=mw)
+            if not login_if_need(moji_server, parent=mw):
+                return True, None
             window = UpdateWindow(mw, moji_server, note)
             window.exec()
 
@@ -38,7 +39,7 @@ def on_js_message(handled, url, context):
                 context.op_executed(window.op_changes, None, True)
             return True, None
     except Exception:
-        common.get_logger().exception('on_js_message failed')
+        common.get_logger().exception("on_js_message failed")
         return True, None
 
     return handled

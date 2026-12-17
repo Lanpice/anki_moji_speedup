@@ -203,9 +203,12 @@ detail = '''<div class="spell">{{spell}}</div>
 </script>
 
 <script>
-    rtList = document.getElementsByTagName('rt')
+    const rtList = document.getElementsByTagName('rt');
     for (let i = 0; i < rtList.length; i++) {
-        rtList[i].innerText = rtList[i].getAttribute('hiragana')
+        const hiragana = rtList[i].getAttribute('hiragana');
+        if (hiragana) {
+            rtList[i].innerText = hiragana;
+        }
     }
 </script>
 '''

@@ -1,10 +1,9 @@
 {
-    "name": "MojiToAnki",
-    "package": "anki_moji",
+    "name": "MojiToAnki Speedup (Fork)",
+    "package": "anki_moji_speedup",
     "ankiweb_id": "",
-    "author": "qiyu",
-    "version": "v.3.1.2",
-    "homepage": "https://github.com/qiyu/anki_moji",
-    "conflicts": [],
-    "mod": 1701683435
+    "author": "qiyu, Lanpice",
+    "version": "v.3.2.0",
+    "homepage": "https://github.com/Lanpice/anki_moji_speedup",
+    "conflicts": ["131403862"]
 }
